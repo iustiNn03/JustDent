@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Just Dent – Clinică Stomatologică Premium</title>
+  <meta name="description" content="Just Dent – Clinică stomatologică modernă în Pitesti. Estetică dentară, implantologie, ortodonție și urgențe. Programează-te online." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Open+Sans:ital,wght@0,300;0,400;0,600;0,700;1,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Dinte 3D fix în background — rămâne pe loc la scroll, se rotește -->
+  <canvas id="toothCanvas" class="tooth-bg-canvas"></canvas>
+
+  <!-- ═══════════════ INTRO SPLASH ═══════════════ -->
+  <div id="intro">
+
+    <!-- WebGL neural noise background -->
+    <canvas id="introCanvas"></canvas>
+
+    <div class="i-stage" id="iStage">
+      <!-- Monograma completă — vizibilă inițial -->
+      <img id="iJD" class="i-img" src="brand_asstes/JD.png" alt="Just Dent" />
+      <!-- J separat — apare la split -->
+      <img id="iJ"  class="i-img" src="brand_asstes/J.png"  alt="J" />
+      <!-- D separat — apare la split -->
+      <img id="iD"  class="i-img" src="brand_asstes/D.png"  alt="D" />
+      <!-- Particule la momentul split-ului -->
+      <div class="i-sparks" id="iSparks">
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+
+    <div class="i-brand" id="iBrand">
+      <div class="i-brand__name">JUST DENT</div>
+      <div class="i-brand__sub">Clinică Stomatologică · Pitești</div>
+    </div>
+
+    <div class="i-hint" id="iHint">
+      <div class="i-mouse"><div class="i-wheel"></div></div>
+      <span>Scroll pentru a descoperi</span>
+    </div>
+
+  </div>
+
+  <!-- ═══════════════ NAV ═══════════════ -->
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="#home" class="nav__logo">
+        <img src="brand_asstes/JD.png" alt="Just Dent" class="nav__logo-img" />
+      </a>
+      <nav class="nav__links" id="navLinks">
+        <a href="#servicii">Servicii</a>
+        <a href="#despre">Despre noi</a>
+        <a href="#tehnologie">Tehnologie</a>
+        <a href="#testimoniale">Pacienți</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a href="#programare" class="nav__cta">Programare</a>
+      <button class="nav__burger" id="burger" aria-label="Meniu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ═══════════════ HERO ═══════════════ -->
+  <section class="hero" id="home">
+    <div class="hero__glow hero__glow--1"></div>
+    <div class="hero__glow hero__glow--2"></div>
+    <div class="hero__glow hero__glow--3"></div>
+    <div class="hero__glow hero__glow--4"></div>
+    <div class="hero__pearl-shimmer" aria-hidden="true"></div>
+
+    <div class="hero__inner">
+      <div class="hero__content">
+        <div class="hero__badge">
+          <span class="hero__badge-dot"></span>
+          Clinică Stomatologică Premium · Pitesti
+        </div>
+        <h1 class="hero__title">Zâmbetul tău,<br /><em>capodopera</em><br />noastră</h1>
+        <p class="hero__sub">Stomatologie modernă, tehnologie de ultimă generație și o echipă dedicată exclusiv confortului și sănătății tale dentare.</p>
+        <div class="hero__actions">
+          <a href="#programare" class="btn btn--teal">Fă o programare</a>
+          <a href="#servicii" class="btn btn--ghost">Descoperă serviciile</a>
+        </div>
+      </div>
+
+      <div class="hero__mockup">
+        <div class="hero__mockup-card hero__mockup-card--main">
+          <div class="mockup-topbar">
+            <div class="mockup-dot"></div>
+            <div class="mockup-dot"></div>
+            <div class="mockup-dot"></div>
+            <div class="mockup-tab active">Programări</div>
+            <div class="mockup-tab">Pacienți</div>
+            <div class="mockup-tab">Istoric</div>
+          </div>
+          <div class="mockup-body">
+            <div class="mockup-sidebar">
+              <div class="mockup-sidebar-item active"></div>
+              <div class="mockup-sidebar-item"></div>
+              <div class="mockup-sidebar-item"></div>
+              <div class="mockup-sidebar-item"></div>
+              <div class="mockup-sidebar-item"></div>
+            </div>
+            <div class="mockup-main">
+              <div class="mockup-calendar">
+                <div class="cal-header">
+                  <div class="cal-month">Mai 2026</div>
+                  <div class="cal-nav">‹ ›</div>
+                </div>
+                <div class="cal-grid">
+                  <div class="cal-day">L</div><div class="cal-day">M</div><div class="cal-day">M</div>
+                  <div class="cal-day">J</div><div class="cal-day">V</div><div class="cal-day">S</div>
+                  <div class="cal-num">5</div><div class="cal-num">6</div><div class="cal-num cal-num--teal">7</div>
+                  <div class="cal-num">8</div><div class="cal-num">9</div><div class="cal-num">10</div>
+                  <div class="cal-num">12</div><div class="cal-num cal-num--dot">13</div><div class="cal-num">14</div>
+                  <div class="cal-num">15</div><div class="cal-num">16</div><div class="cal-num">17</div>
+                </div>
+              </div>
+              <div class="mockup-appts">
+                <div class="appt appt--teal">
+                  <div class="appt-time">09:00</div>
+                  <div class="appt-name">Detartraj · Ana M.</div>
+                </div>
+                <div class="appt appt--dark">
+                  <div class="appt-time">11:30</div>
+                  <div class="appt-name">Implant · Radu D.</div>
+                </div>
+                <div class="appt appt--outline">
+                  <div class="appt-time">14:00</div>
+                  <div class="appt-name">Consultație · Elena P.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__mockup-card hero__mockup-card--float">
+          <div class="float-card-icon">✓</div>
+          <div>
+            <div class="float-card-title">Satisfacție pacienți</div>
+            <div class="float-card-val">98%</div>
+          </div>
+        </div>
+
+        <div class="hero__mockup-card hero__mockup-card--float2">
+          <div class="float-badge">★ 4.9 / 5.0</div>
+          <div class="float-avatars">
+            <div class="avatar av--1"></div>
+            <div class="avatar av--2"></div>
+            <div class="avatar av--3"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero__stats">
+      <div class="stat">
+        <span class="stat__num">5.000<span class="stat__unit">+</span></span>
+        <span class="stat__label">Pacienți tratați</span>
+      </div>
+      <div class="stat">
+        <span class="stat__num">15<span class="stat__unit">+</span></span>
+        <span class="stat__label">Ani de experiență</span>
+      </div>
+      <div class="stat">
+        <span class="stat__num">98<span class="stat__unit">%</span></span>
+        <span class="stat__label">Rată de satisfacție</span>
+      </div>
+      <div class="stat">
+        <span class="stat__num">4.9<span class="stat__unit">★</span></span>
+        <span class="stat__label">Rating Google & Clutch</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ MARQUEE 1 – certifications ═══════════════ -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <div class="marquee-inner" id="marquee1">
+        <span class="mlogo">✦ ISO 9001 Certificat</span>
+        <span class="mlogo">✦ Colegiul Medicilor Stomatologi</span>
+        <span class="mlogo">✦ Straumann Partner</span>
+        <span class="mlogo">✦ Invisalign Provider</span>
+        <span class="mlogo">✦ Nobel Biocare</span>
+        <span class="mlogo">✦ 3Shape Certified</span>
+        <span class="mlogo">✦ Dentsply Sirona</span>
+        <span class="mlogo">✦ ISO 9001 Certificat</span>
+        <span class="mlogo">✦ Colegiul Medicilor Stomatologi</span>
+        <span class="mlogo">✦ Straumann Partner</span>
+        <span class="mlogo">✦ Invisalign Provider</span>
+        <span class="mlogo">✦ Nobel Biocare</span>
+        <span class="mlogo">✦ 3Shape Certified</span>
+        <span class="mlogo">✦ Dentsply Sirona</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ SERVICII ═══════════════ -->
+  <section class="servicii section--light" id="servicii">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <p class="eyebrow">Ce oferim</p>
+        <h2 class="h2">Serviciile noastre</h2>
+        <p class="section-desc">De la prevenție la estetică avansată — acoperim toate nevoile tale dentare cu tehnologie de vârf și grijă autentică.</p>
+      </div>
+      <div class="services__grid">
+
+        <!-- 1 -->
+        <div class="svc-card">
+          <div class="svc-card__visual svc-card__visual--1">
+            <div class="svc-art-tooth">
+              <svg viewBox="0 0 100 120" fill="none">
+                <path d="M30 10 C20 10 10 25 10 45 C10 65 15 85 20 100 C22 108 28 112 35 108 C40 105 42 95 50 95 C58 95 60 105 65 108 C72 112 78 108 80 100 C85 85 90 65 90 45 C90 25 80 10 70 10 C60 10 55 20 50 20 C45 20 40 10 30 10Z" stroke="#2F7E86" stroke-width="2.5" fill="rgba(47,126,134,0.08)"/>
+                <path d="M35 45 C35 35 45 30 50 30 C55 30 65 35 65 45" stroke="#2F7E86" stroke-width="1.5" stroke-dasharray="4 3"/>
+              </svg>
+            </div>
+          </div>
+          <div class="svc-card__body">
+            <h3>Stomatologie Generală</h3>
+            <p>Consultații complete, detartraj profesional, obturații estetice compozit și tratamente de canal cu precizie și grijă.</p>
+            <div class="svc-tags"><span>Consultație</span><span>Detartraj</span><span>Obturații</span><span>Endodonție</span></div>
+          </div>
+        </div>
+
+        <!-- 2 featured -->
+        <div class="svc-card svc-card--featured">
+          <div class="svc-card__badge">Cel mai solicitat</div>
+          <div class="svc-card__visual svc-card__visual--2">
+            <div class="svc-art-smile">
+              <div class="smile-arc"></div>
+              <div class="smile-teeth">
+                <div class="s-tooth"></div><div class="s-tooth s-tooth--lg"></div>
+                <div class="s-tooth s-tooth--lg"></div><div class="s-tooth s-tooth--lg"></div>
+                <div class="s-tooth s-tooth--lg"></div><div class="s-tooth"></div>
+              </div>
+              <div class="smile-shine">✦</div>
+            </div>
+          </div>
+          <div class="svc-card__body">
+            <h3>Estetică Dentară</h3>
+            <p>Albire profesională Zoom, fațete ceramice și coroane zirconiu pentru un zâmbet de care ești mândru în fiecare zi.</p>
+            <div class="svc-tags"><span>Albire Zoom</span><span>Fațete</span><span>Zirconiu</span><span>Compozit</span></div>
+          </div>
+        </div>
+
+        <!-- 3 -->
+        <div class="svc-card">
+          <div class="svc-card__visual svc-card__visual--3">
+            <div class="svc-art-implant">
+              <div class="implant-screw"></div>
+              <div class="implant-crown"></div>
+              <div class="implant-bone"></div>
+            </div>
+          </div>
+          <div class="svc-card__body">
+            <h3>Implantologie</h3>
+            <p>Implanturi Straumann și Nobel Biocare cu integrare perfectă — restaurând funcția și estetica pentru o viață întreagă.</p>
+            <div class="svc-tags"><span>Straumann</span><span>Nobel Biocare</span><span>All-on-4</span><span>Ghid Chirurgical</span></div>
+          </div>
+        </div>
+
+        <!-- 4 -->
+        <div class="svc-card">
+          <div class="svc-card__visual svc-card__visual--4">
+            <div class="svc-art-ortho">
+              <div class="ortho-track">
+                <div class="ortho-bracket"></div>
+                <div class="ortho-bracket"></div>
+                <div class="ortho-bracket"></div>
+                <div class="ortho-bracket"></div>
+                <div class="ortho-bracket"></div>
+              </div>
+              <div class="ortho-wire"></div>
+              <div class="ortho-label">Invisalign</div>
+            </div>
+          </div>
+          <div class="svc-card__body">
+            <h3>Ortodonție</h3>
+            <p>Aparate dentare metalice, ceramice și alinere transparente Invisalign pentru dentiție perfectă la orice vârstă.</p>
+            <div class="svc-tags"><span>Invisalign</span><span>Aparate fixe</span><span>Retenere</span><span>Adulți & copii</span></div>
+          </div>
+        </div>
+
+        <!-- 5 -->
+        <div class="svc-card">
+          <div class="svc-card__visual svc-card__visual--5">
+            <div class="svc-art-urgenta">
+              <div class="urgenta-cross">
+                <div class="cross-h"></div>
+                <div class="cross-v"></div>
+              </div>
+              <div class="urgenta-pulse"></div>
+              <div class="urgenta-text">URGENT</div>
+            </div>
+          </div>
+          <div class="svc-card__body">
+            <h3>Urgențe Dentare</h3>
+            <p>Disponibili pentru dureri acute, fracturi dentare sau traumatisme. Intervenție rapidă, fără programare prealabilă.</p>
+            <div class="svc-tags"><span>Durere acută</span><span>Fractură</span><span>Traumatism</span><span>Fără așteptare</span></div>
+          </div>
+        </div>
+
+        <!-- 6 -->
+        <div class="svc-card">
+          <div class="svc-card__visual svc-card__visual--6">
+            <div class="svc-art-copii">
+              <div class="copii-face">
+                <div class="copii-eyes">
+                  <div class="copii-eye"></div>
+                  <div class="copii-eye"></div>
+                </div>
+                <div class="copii-smile-line"></div>
+              </div>
+              <div class="copii-stars">★ ★ ★</div>
+            </div>
+          </div>
+          <div class="svc-card__body">
+            <h3>Pedodonție</h3>
+            <p>Îngrijire blândă și specializată pentru cei mici — protocoale adaptate copiilor, sigilări, fluorizare și educație dentară.</p>
+            <div class="svc-tags"><span>0–16 ani</span><span>Sigilări</span><span>Fluorizare</span><span>Prevenție</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ PARTENERI / ASIGURĂRI ═══════════════ -->
+  <div class="logos-bar">
+    <div class="container">
+      <p class="logos-bar__label">Colaborăm cu principalele asigurări private</p>
+      <div class="logos-bar__row">
+        <div class="client-logo">◈ Signal Iduna</div>
+        <div class="client-logo">◈ Generali</div>
+        <div class="client-logo">◈ Allianz</div>
+        <div class="client-logo">◈ Groupama</div>
+        <div class="client-logo">◈ Uniqa</div>
+        <div class="client-logo">◈ MedLife</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ DESPRE NOI ═══════════════ -->
+  <section class="despre section--dark" id="despre">
+    <div class="container">
+      <div class="despre__inner">
+        <div class="despre__left">
+          <p class="eyebrow eyebrow--light">Povestea noastră</p>
+          <h2 class="h2 h2--light">Unde știința<br />întâlnește arta</h2>
+        </div>
+        <div class="despre__right">
+          <p>La Just Dent, credem că stomatologia înseamnă mai mult decât tratamente — înseamnă relații de încredere, experiențe confortabile și rezultate care depășesc așteptările tale.</p>
+          <p>Clinica noastră a fost fondată cu misiunea de a aduce stomatologia de standard internațional în România, într-un mediu cald și modern, fără compromisuri de calitate.</p>
+          <div class="despre__pillars">
+            <div class="pillar">
+              <div class="pillar__icon">◈</div>
+              <div>
+                <strong>Diagnostic precis</strong>
+                <p>Tomograf 3D, scanner intraoral și radiologie digitală pentru un plan de tratament complet și corect din prima.</p>
+              </div>
+            </div>
+            <div class="pillar">
+              <div class="pillar__icon">◈</div>
+              <div>
+                <strong>Fără durere</strong>
+                <p>Anestezie modernă, protoxid de azot și sedare conștientă opțională — tratamentul tău va fi confortabil.</p>
+              </div>
+            </div>
+            <div class="pillar">
+              <div class="pillar__icon">◈</div>
+              <div>
+                <strong>Transparență totală</strong>
+                <p>Plan de tratament detaliat în scris, prețuri clare înainte de orice procedură. Zero surprize.</p>
+              </div>
+            </div>
+          </div>
+          <a href="#programare" class="btn btn--teal">Programează o consultație</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ MARQUEE 2 ═══════════════ -->
+  <div class="marquee-wrap marquee-wrap--reverse">
+    <div class="marquee-track">
+      <div class="marquee-inner marquee-inner--rev">
+        <span class="mlogo mlogo--outline">Tomograf 3D</span>
+        <span class="mlogo mlogo--outline">Scanner Intraoral</span>
+        <span class="mlogo mlogo--outline">CAD/CAM Cerec</span>
+        <span class="mlogo mlogo--outline">Laser Dentar</span>
+        <span class="mlogo mlogo--outline">Radiologie Digitală</span>
+        <span class="mlogo mlogo--outline">Microscop Endodontic</span>
+        <span class="mlogo mlogo--outline">Sedare Conștientă</span>
+        <span class="mlogo mlogo--outline">Tomograf 3D</span>
+        <span class="mlogo mlogo--outline">Scanner Intraoral</span>
+        <span class="mlogo mlogo--outline">CAD/CAM Cerec</span>
+        <span class="mlogo mlogo--outline">Laser Dentar</span>
+        <span class="mlogo mlogo--outline">Radiologie Digitală</span>
+        <span class="mlogo mlogo--outline">Microscop Endodontic</span>
+        <span class="mlogo mlogo--outline">Sedare Conștientă</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ TEHNOLOGIE ═══════════════ -->
+  <section class="tehnologie section--dark" id="tehnologie">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <p class="eyebrow eyebrow--light">De ce să ne alegi</p>
+        <h2 class="h2 h2--light">Dotări de ultimă<br/>generație</h2>
+      </div>
+      <div class="tech__grid">
+        <div class="tech-card">
+          <div class="tech-card__num">01</div>
+          <h3>Tomograf Cone Beam 3D</h3>
+          <p>Diagnostic tridimensional complet — indispensabil pentru implantologie, ortodonție și endodonție complexă. Imagini precise, doze minime de radiații.</p>
+        </div>
+        <div class="tech-card">
+          <div class="tech-card__num">02</div>
+          <h3>Scanner Intraoral 3Shape</h3>
+          <p>Amprentare digitală fără material clasic — confortabilă, rapidă și extrem de precisă. Transmitere directă la laborator în minute.</p>
+        </div>
+        <div class="tech-card">
+          <div class="tech-card__num">03</div>
+          <h3>Unitate CAD/CAM Cerec</h3>
+          <p>Coroane ceramice realizate în aceeași ședință. Design digital, frezare în cabinet — fără amprente, fără proteze provizorii.</p>
+        </div>
+        <div class="tech-card">
+          <div class="tech-card__num">04</div>
+          <h3>Laser Dentar Er:YAG</h3>
+          <p>Tratamente parodontale, decontaminare implanturi și proceduri estetice gingivale — fără bisturiu, fără suturi, vindecare rapidă.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ TESTIMONIALE ═══════════════ -->
+  <section class="testimoniale section--dark" id="testimoniale">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <p class="eyebrow eyebrow--light">Experiențele lor</p>
+        <h2 class="h2 h2--light">Ce spun pacienții noștri <span class="arrow-link">→</span></h2>
+      </div>
+      <div class="reviews__platforms">
+        <div class="platform-card">
+          <div class="platform-score">4.9</div>
+          <div class="platform-stars">★★★★★</div>
+          <div class="platform-name">Google Reviews</div>
+          <div class="platform-count">247 recenzii</div>
+        </div>
+        <div class="platform-card">
+          <div class="platform-score">5.0</div>
+          <div class="platform-stars">★★★★★</div>
+          <div class="platform-name">Facebook</div>
+          <div class="platform-count">183 recenzii</div>
+        </div>
+        <div class="platform-card">
+          <div class="platform-score">4.9</div>
+          <div class="platform-stars">★★★★★</div>
+          <div class="platform-name">Doctolib</div>
+          <div class="platform-count">312 recenzii</div>
+        </div>
+      </div>
+      <div class="reviews__grid">
+        <div class="review-card">
+          <div class="review-card__stars">★★★★★</div>
+          <p>"Am venit cu teamă mare de dentist și am plecat cu un zâmbet nou. Echipa este incredibil de blândă și profesionistă. Procedura de albire a depășit toate așteptările mele!"</p>
+          <div class="review-card__author">
+            <div class="review-avatar">AM</div>
+            <div>
+              <strong>Ana M.</strong>
+              <span>Albire Zoom + Fațete</span>
+            </div>
+          </div>
+        </div>
+        <div class="review-card review-card--featured">
+          <div class="review-card__stars">★★★★★</div>
+          <p>"Implantul dentar mi-a schimbat complet viața. Procedura a fost surprinzător de nedureroasă, iar rezultatul este de nerecunoscut față de ce aveam înainte. Mulțumesc echipei Just Dent!"</p>
+          <div class="review-card__author">
+            <div class="review-avatar">RD</div>
+            <div>
+              <strong>Radu D.</strong>
+              <span>Implant Straumann</span>
+            </div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-card__stars">★★★★★</div>
+          <p>"Copilul meu de 7 ani plângea la orice dentist. La Just Dent a plecat fericit și entuziasmant pentru vizita următoare. Medicii pedodontologi sunt extraordinari cu cei mici!"</p>
+          <div class="review-card__author">
+            <div class="review-avatar">MP</div>
+            <div>
+              <strong>Maria P.</strong>
+              <span>Pedodonție</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ CERTIFICĂRI ═══════════════ -->
+  <section class="awards section--dark" id="awards">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <p class="eyebrow eyebrow--light">Recunoaștere</p>
+        <h2 class="h2 h2--light">Certificări &amp;<br />acreditări</h2>
+      </div>
+      <div class="awards__grid">
+        <div class="award-item">
+          <div class="award-badge">◆</div>
+          <div class="award-name">ISO 9001:2015<br /><span>Sistem Management Calitate</span></div>
+        </div>
+        <div class="award-item">
+          <div class="award-badge">◆</div>
+          <div class="award-name">Colegiul Medicilor<br /><span>Stomatologi România</span></div>
+        </div>
+        <div class="award-item">
+          <div class="award-badge">◆</div>
+          <div class="award-name">Invisalign<br /><span>Certified Provider</span></div>
+        </div>
+        <div class="award-item">
+          <div class="award-badge">◆</div>
+          <div class="award-name">Straumann<br /><span>Premium Partner</span></div>
+        </div>
+        <div class="award-item">
+          <div class="award-badge">◆</div>
+          <div class="award-name">Top Clinică 2024<br /><span>Doctolib România</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ FAQ ═══════════════ -->
+  <section class="faq section--dark" id="faq">
+    <div class="container">
+      <div class="faq__inner">
+        <div class="faq__left">
+          <p class="eyebrow eyebrow--light">Ai întrebări?</p>
+          <h2 class="h2 h2--light">Întrebări<br />&amp; Răspunsuri</h2>
+          <a href="#programare" class="btn btn--teal" style="margin-top:32px">Întreabă-ne</a>
+        </div>
+        <div class="faq__right">
+
+          <div class="faq-item open" data-faq>
+            <button class="faq-q">
+              Cât durează o consultație inițială?
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-a">
+              <p>Consultația inițială durează 45–60 de minute și include examen clinic complet, radiografie dacă este necesară, bilanț al sănătății orale și prezentarea unui plan de tratament personalizat. Nu există costuri ascunse.</p>
+            </div>
+          </div>
+
+          <div class="faq-item" data-faq>
+            <button class="faq-q">
+              Este dureroasă extracția sau implantul dentar?
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-a">
+              <p>Folosim tehnici moderne de anestezie locală care fac procedura complet nedureroasă. Avem disponibilă și sedarea conștientă (protoxid de azot) pentru pacienții anxioși. Post-intervenție, disconfortul este minim și controlat cu analgezice uzuale.</p>
+            </div>
+          </div>
+
+          <div class="faq-item" data-faq>
+            <button class="faq-q">
+              Cât durează un tratament cu Invisalign?
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-a">
+              <p>Durata variază în funcție de complexitatea cazului — de obicei între 6 și 18 luni. La consultația inițială realizăm un scan 3D și îți putem arăta rezultatul final simulat înainte de a începe tratamentul.</p>
+            </div>
+          </div>
+
+          <div class="faq-item" data-faq>
+            <button class="faq-q">
+              Acceptați asigurări private de sănătate?
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-a">
+              <p>Da, colaborăm cu Signal Iduna, Generali, Allianz, Groupama, Uniqa și MedLife. De asemenea, oferim plan de plată în rate fără dobândă pentru tratamentele de valoare mai mare, adaptate bugetului tău.</p>
+            </div>
+          </div>
+
+          <div class="faq-item" data-faq>
+            <button class="faq-q">
+              Cum mă programez în regim de urgență?
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-a">
+              <p>Pentru urgențe sună direct la numărul nostru de urgență disponibil în program extins. Ne străduim să te primim în aceeași zi. Urgențele dentare — durere acută, fractură, abces — sunt prioritizate automat.</p>
+            </div>
+          </div>
+
+          <div class="faq-item" data-faq>
+            <button class="faq-q">
+              De la ce vârstă pot aduce copilul la dentist?
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-a">
+              <p>Recomandăm prima vizită la apariția primilor dinți de lapte — în jur de 1 an. Vizitele precoce de obișnuire cu cabinetul previn anxietatea dentară și ne permit să monitorizăm dezvoltarea corectă a dentiției.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ PROGRAMARE ═══════════════ -->
+  <section class="programare-section" id="programare">
+    <div class="programare-section__glow"></div>
+    <div class="container">
+      <div class="programare__inner">
+        <div class="programare__left">
+          <img src="brand_asstes/JD.png" alt="Just Dent" class="programare__logo" />
+          <h2 class="h2 h2--light programare__title">Programează-te<br />acum</h2>
+          <p>Completează formularul și te contactăm în maxim 2 ore pentru a confirma ora potrivită pentru tine.</p>
+          <div class="programare__contact">
+            <a href="tel:+40700000000" class="contact-link">
+              <span class="contact-link__icon">📞</span>
+              +40 700 000 000
+            </a>
+            <a href="mailto:contact@justdent.ro" class="contact-link">
+              <span class="contact-link__icon">✉</span>
+              contact@justdent.ro
+            </a>
+            <span class="contact-link">
+              <span class="contact-link__icon">📍</span>
+              Str. Vasile Goldis nr. 15, Pitești
+            </span>
+            <span class="contact-link">
+              <span class="contact-link__icon">🕐</span>
+              Lun–Vin 09:00–19:00 · Sâm 09:00–14:00
+            </span>
+          </div>
+        </div>
+        <form class="programare__form" onsubmit="handleForm(event)">
+          <div class="form-row">
+            <div class="fg">
+              <label>Prenume *</label>
+              <input type="text" placeholder="Ion" required />
+            </div>
+            <div class="fg">
+              <label>Nume *</label>
+              <input type="text" placeholder="Popescu" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="fg">
+              <label>Telefon *</label>
+              <input type="tel" placeholder="07XX XXX XXX" required />
+            </div>
+            <div class="fg">
+              <label>Email</label>
+              <input type="email" placeholder="ion@email.com" />
+            </div>
+          </div>
+          <div class="fg">
+            <label>Serviciu dorit</label>
+            <select>
+              <option value="">Selectează un serviciu</option>
+              <option>Consultație generală</option>
+              <option>Estetică dentară (albire, fațete)</option>
+              <option>Implantologie</option>
+              <option>Ortodonție / Invisalign</option>
+              <option>Urgență dentară</option>
+              <option>Pedodonție (copii)</option>
+              <option>Stomatologie generală</option>
+              <option>Altele</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <div class="fg">
+              <label>Data preferată</label>
+              <input type="date" />
+            </div>
+            <div class="fg">
+              <label>Ora preferată</label>
+              <select>
+                <option value="">Orice oră</option>
+                <option>09:00 – 10:00</option>
+                <option>10:00 – 11:00</option>
+                <option>11:00 – 12:00</option>
+                <option>14:00 – 15:00</option>
+                <option>15:00 – 16:00</option>
+                <option>16:00 – 17:00</option>
+                <option>17:00 – 18:00</option>
+              </select>
+            </div>
+          </div>
+          <div class="fg">
+            <label>Mesaj (opțional)</label>
+            <textarea rows="3" placeholder="Descrie pe scurt motivul vizitei sau orice informație relevantă..."></textarea>
+          </div>
+          <button type="submit" class="btn btn--teal btn--full">Trimite solicitarea →</button>
+          <p class="form-note">* Câmpuri obligatorii · Datele tale sunt protejate GDPR</p>
+          <div class="form-success" id="formSuccess">
+            <span>✓</span> Mulțumim! Te contactăm în cel mult 2 ore.
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ FOOTER ═══════════════ -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <img src="brand_asstes/JD.png" alt="Just Dent" class="footer__logo-img" />
+        <p>Stomatologie premium pentru întreaga familie, în inima Piteștiului.</p>
+      </div>
+      <div class="footer__col">
+        <h4>Servicii</h4>
+        <a href="#servicii">Stomatologie Generală</a>
+        <a href="#servicii">Estetică Dentară</a>
+        <a href="#servicii">Implantologie</a>
+        <a href="#servicii">Ortodonție</a>
+        <a href="#servicii">Urgențe Dentare</a>
+        <a href="#servicii">Pedodonție</a>
+      </div>
+      <div class="footer__col">
+        <h4>Clinica</h4>
+        <a href="#despre">Despre noi</a>
+        <a href="#tehnologie">Tehnologie</a>
+        <a href="#testimoniale">Pacienți</a>
+        <a href="#awards">Certificări</a>
+        <a href="#faq">FAQ</a>
+        <a href="#programare">Programare</a>
+      </div>
+      <div class="footer__col">
+        <h4>Contact</h4>
+        <a href="tel:+40771296582">+40 771 296 582</a>
+        <a href="mailto:contact@justdent.ro">contact@justdent.ro</a>
+        <span>Str. Vasile Goldis nr. 15, Pitești</span>
+        <span>Lun–Vin: 09:00 – 19:00</span>
+        <span>Sâmbătă: 09:00 – 14:00</span>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <div class="container footer__bottom-inner">
+        <p>© 2026 Just Dent – Clinică Stomatologică. Toate drepturile rezervate.</p>
+        <div>
+          <a href="#">Politică de confidențialitate</a>
+          <a href="#">Termeni și condiții</a>
+          <a href="#">GDPR</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
